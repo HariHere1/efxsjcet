@@ -206,7 +206,7 @@ export function BookingPage() {
   return (
     <main className="booking-page">
       <section className="booking-hero">
-        <a className="back-link" href="#top"><ArrowLeft /> Back to accommodation suggestions</a>
+        <a className="back-link" href="/"><ArrowLeft /> Back to accommodation suggestions</a>
         <p className="section-kicker">/ BOOK YOUR STAY</p><h1>Reserve your<br /><em>place.</em></h1>
         <div className="booking-stay-dates" aria-label={`Stay dates: ${accommodationStayDates.rangeLabel}`}>
           <strong>{accommodationStayDates.rangeLabel}</strong>

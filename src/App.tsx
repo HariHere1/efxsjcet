@@ -18,6 +18,31 @@ export interface RouteInfo {
   id?: string;
 }
 
+const siteUrl = 'https://efxsjcet-mu.vercel.app';
+
+const routeMetadata: Record<RouteType, { title: string; description: string; canonicalPath: string }> = {
+  home: {
+    title: 'EFx India 2027 | ASME SJCET Palai',
+    description: 'Discover EFx India 2027, hosted by ASME SJCET in Palai, Kerala. Find event updates, venue details, and suggested participant accommodation.',
+    canonicalPath: '/',
+  },
+  updates: {
+    title: 'EFx India 2027 Updates | ASME SJCET',
+    description: 'Read the latest registration and campus updates for EFx India 2027, hosted by ASME SJCET in Palai, Kerala.',
+    canonicalPath: '/updates',
+  },
+  accommodation: {
+    title: 'EFx India 2027 Accommodation | Stays in Palai',
+    description: 'Explore suggested accommodation for EFx India 2027 participants near St. Joseph’s College of Engineering and Technology in Palai.',
+    canonicalPath: '/accommodation',
+  },
+  booking: {
+    title: 'EFx India 2027 Accommodation | Stays in Palai',
+    description: 'Explore suggested accommodation for EFx India 2027 participants near St. Joseph’s College of Engineering and Technology in Palai.',
+    canonicalPath: '/accommodation',
+  },
+};
+
 export function parseRoute(): RouteInfo {
   const hash = window.location.hash || '';
   const path = window.location.pathname || '';
@@ -61,6 +86,23 @@ function App() {
       window.removeEventListener('popstate', handleRouteChange);
     };
   }, []);
+
+  useEffect(() => {
+    const metadata = routeMetadata[routeInfo.type];
+    document.title = metadata.title;
+
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const openGraphTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    const openGraphDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
+    const openGraphUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+
+    if (description) description.content = metadata.description;
+    if (openGraphTitle) openGraphTitle.content = metadata.title;
+    if (openGraphDescription) openGraphDescription.content = metadata.description;
+    if (openGraphUrl) openGraphUrl.content = `${siteUrl}${metadata.canonicalPath}`;
+    if (canonical) canonical.href = `${siteUrl}${metadata.canonicalPath}`;
+  }, [routeInfo.type]);
 
   useEffect(() => {
     if (isLoading) return;

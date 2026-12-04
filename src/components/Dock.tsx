@@ -8,9 +8,9 @@ type NavbarProps = {
 };
 
 function navHref(item: string): string {
-  if (item === 'Stay') return '#accommodation';
-  if (item === 'Updates') return '#updates';
-  if (item === 'Home') return '#top';
+  if (item === 'Stay') return '/accommodation';
+  if (item === 'Updates') return '/updates';
+  if (item === 'Home') return '/';
   if (item === 'About ASME SJCET') return 'https://asme.sjcetpalai.ac.in/';
   return '#top';
 }
@@ -59,7 +59,7 @@ export function Dock({
     <>
       {/* ── DESKTOP NAVBAR (min-width: 761px) ── */}
       <header className="topbar desktop-navbar" role="banner">
-        <a className="brand-lockup" href="#top" aria-label="EFx India 2027 home" onClick={onNavClick}>
+        <a className="brand-lockup" href="/" aria-label="EFx India 2027 home" onClick={onNavClick}>
           <span className="brand-lockup-efx">
             <img className="asme-logo" src={asmeLogo} alt="EFx India 2027" />
           </span>

@@ -51,7 +51,7 @@ export function HomePage() {
             book them or any other hotel nearby.
           </p>
           <ButtonWithIconDemo
-            href="#booking"
+            href="/accommodation"
             label="View accommodation options"
             className="hero-cta"
           />
@@ -90,7 +90,7 @@ export function HomePage() {
               <span>updates.</span>
             </h2>
 
-            <a className="arrow-link" href="#updates">
+            <a className="arrow-link" href="/updates">
               All updates <ArrowUpRight />
             </a>
           </div>
@@ -124,13 +124,13 @@ export function HomePage() {
               <span>comfortable.</span>
             </h2>
 
-            <a className="arrow-link" href="#booking">
+            <a className="arrow-link" href="/accommodation">
               Book a stay <ArrowUpRight />
             </a>
           </div>
 
           {['Accommodation options'].map((link) => (
-            <a className="news-item" href="#booking" key={link}>
+            <a className="news-item" href="/accommodation" key={link}>
               <time>01</time>
               <strong>{link}</strong>
               <ArrowUpRight />
