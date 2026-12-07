@@ -40,13 +40,16 @@ interface MobileDockIconProps {
 function MobileDockIcon({ item, active, onClick }: MobileDockIconProps) {
   return (
     <a
-      className={`mobile-dock-icon ${active ? 'active' : ''}`}
+      className={`mobile-dock-icon ${active ? 'active' : ''} ${item === 'About ASME SJCET' ? 'mobile-dock-about' : ''}`}
       href={navHref(item)}
       target={item === 'About ASME SJCET' ? '_blank' : undefined}
       rel={item === 'About ASME SJCET' ? 'noreferrer' : undefined}
       onClick={onClick}
     >
-      <span>{item}</span>
+      <span className="mobile-dock-label-full">{item}</span>
+      {item === 'About ASME SJCET' && (
+        <span className="mobile-dock-label-short" aria-hidden="true">About</span>
+      )}
     </a>
   );
 }

@@ -197,6 +197,24 @@ button {
   color: #ffffff;
   font-weight: 700;
 }
+.mobile-dock-label-short {
+  display: none;
+}
+@media (max-width: 760px) {
+  .mobile-dock-about .mobile-dock-label-full {
+    display: none;
+  }
+  .mobile-dock-label-short {
+    display: inline;
+  }
+  .mobile-dock-icon {
+    padding-inline: 4px;
+    font-size: 10px;
+  }
+  .mobile-dock-pill {
+    width: min(calc(100vw - 32px), 330px);
+  }
+}
 .mobile-dock-svg {
   display: flex;
   align-items: center;
@@ -4137,6 +4155,74 @@ main {
 }
 .accommodation-filter-summary button {
   color: var(--teal);
+}
+
+/* Small-screen overflow and alignment guards */
+@media (max-width: 760px) {
+  .hero-heading span,
+  .hero h1 span {
+    white-space: normal;
+  }
+
+  .booking-back-link,
+  .booking-hero .back-link,
+  .back-link {
+    max-width: 100%;
+  }
+
+  .booking-stay-dates {
+    max-width: 100%;
+  }
+
+  .booking-enquiry-content h2,
+  .booking-accommodation-property,
+  .venue-copy h2,
+  .locations-heading h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .venue-facts li,
+  .booking-enquiry-contact strong,
+  .news-item strong {
+    min-width: 0;
+  }
+
+  .venue-address,
+  .venue-facts li {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero.section-grid,
+  .section-grid,
+  .booking-hero,
+  .booking-content,
+  .venue,
+  .locations {
+    padding-inline: 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 10.5vw, 40px);
+    letter-spacing: -1.8px;
+  }
+
+  .mobile-dock-container {
+    padding-inline: 8px;
+  }
+
+  .mobile-dock-pill {
+    width: calc(100vw - 16px);
+  }
+
+  .footer {
+    padding-inline: 16px;
+  }
+
+  .booking-hero h1 {
+    font-size: 44px;
+  }
 }
 .accommodation-row-button {
   border-color: #f4b183;
