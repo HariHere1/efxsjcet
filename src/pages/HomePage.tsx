@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, CalendarDays } from 'lucide-react';
 import { MapPin, Bus, Train } from 'lucide-react';
 import asmeLogo from '../assets/images/asme-efx-logo.png';
 import sjcetLogo from '../assets/images/SJCET NEW LOGO.png';
@@ -15,6 +15,7 @@ import { RulesModal } from './BookingPage';
 export function HomePage() {
   const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
   const [openPlace, setOpenPlace] = useState(0);
+  const registrationDeadline = 'Registration closes on 23 December';
   const places = [
     { name: 'Ilaveezhapoonchira', description: 'Rolling hills and wide-open views', image: ilaveezhapoonchira },
     { name: 'Illickal Kallu', description: 'A dramatic Western Ghats viewpoint', image: illickalKallu },
@@ -55,6 +56,10 @@ export function HomePage() {
             label="View accommodation options"
             className="hero-cta"
           />
+          <p className="registration-deadline">
+            <CalendarDays aria-hidden="true" size={16} />
+            {registrationDeadline}
+          </p>
         </div>
 
         <div className="hero-visual reveal reveal-delay">
@@ -110,6 +115,11 @@ export function HomePage() {
               <ArrowUpRight />
             </a>
           ))}
+          <div className="news-item registration-deadline-update">
+            <time>DEADLINE</time>
+            <strong>{registrationDeadline}</strong>
+            <CalendarDays aria-hidden="true" />
+          </div>
         </div>
       </section>
 

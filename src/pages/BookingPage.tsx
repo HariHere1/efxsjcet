@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, BedDouble, Check, ChevronLeft, ChevronRight, ImagePlus, MapPin, Phone, ShieldCheck, User, Users, X } from 'lucide-react';
+import { ArrowLeft, BedDouble, CalendarDays, Check, ChevronLeft, ChevronRight, ImagePlus, MapPin, Phone, ShieldCheck, User, Users, X } from 'lucide-react';
 import { accommodationOptions, accommodationStayDates, accommodationStayRules, otherStays, type AccommodationOption } from '../data/AccomodationPage';
 
 // React does not execute <script> tags that are placed inside JSX, so the booking
@@ -248,6 +248,10 @@ export function BookingPage() {
         </div>
       </section>
       <section className="booking-content">
+        <p className="registration-deadline booking-options-deadline">
+          <CalendarDays aria-hidden="true" size={16} />
+          Registration closes on 23 December
+        </p>
         {groupByProperty(accommodationOptions.filter((option) => {
           if ((option.audience ?? 'student') !== audience) return false;
           if (gender === 'male' && option.occupancyPolicy === 'ladies-only') return false;
