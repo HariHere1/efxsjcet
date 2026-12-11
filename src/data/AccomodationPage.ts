@@ -156,8 +156,8 @@ export const accommodationOptions: AccommodationOption[] = [
     occupancyPolicy: 'boys-only',
     busServiceProvided: true,
     refundable: false,
-    spotsRemaining: 17,
-    availabilityCapacity: 17,
+    spotsRemaining: 14,
+    availabilityCapacity: 14,
     ctaLabel: 'Book Room',
   },
   {
@@ -208,7 +208,7 @@ export const accommodationOptions: AccommodationOption[] = [
   // ---------- MATHRUBHAVAN ----------
   {
     id: 'mathrubhavan-dormitory-bed',
-    title: 'Dormitory bed',
+    title: 'Dormitory bed', 
     description: 'A bed in the CML Mathrubhavan dormitories for female students only, available for a complete 3 days stay.',
     property: 'CML Mathrubhavan',
     image: mathrubhavanImage,
