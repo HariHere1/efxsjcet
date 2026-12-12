@@ -220,6 +220,16 @@ export function BookingPage() {
           <button type="button" className="booking-rules-pill-trigger" onClick={() => setIsRulesModalOpen(true)}>
             <span>Hostel Rules &amp; Regulations</span>
           </button>
+          <a
+            className="booking-faq-jump"
+            href="#accommodation-faq"
+            onClick={(event) => {
+              event.preventDefault();
+              document.getElementById('accommodation-faq')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          >
+            Accommodation FAQs
+          </a>
         </div>
       </section>
       <section className="booking-enquiry-panel" aria-labelledby="booking-enquiry-heading">
@@ -327,6 +337,53 @@ export function BookingPage() {
               </article>
             );
           })}</div></section>)}
+        <section className="accommodation-faq" id="accommodation-faq" aria-labelledby="accommodation-faq-title">
+          <p className="section-kicker">GOOD TO KNOW</p>
+          <h2 id="accommodation-faq-title">Accommodation FAQs</h2>
+          <div className="accommodation-faq-list">
+            <details>
+              <summary>Do I have to book one of these accommodations?</summary>
+              <p>No. These are suggested stays, and you are welcome to book any nearby hotel that suits you.</p>
+            </details>
+            <details>
+              <summary>What are the accommodation dates?</summary>
+              <p>{accommodationStayDates.rangeLabel} — {accommodationStayDates.scheduleLabel}.</p>
+            </details>
+            <details>
+              <summary>Which accommodation is ladies-only?</summary>
+              <p>
+                The Dormitory bed at CML Mathrubhavan is reserved for female students only. Alphonsian Pastoral
+                Institute and Hosanna Mount also offer separate-gender rooms; check each card for its occupancy
+                policy.
+              </p>
+            </details>
+            <details>
+              <summary>Is bus service provided?</summary>
+              <p>
+                Bus service is provided for the accommodation options listed here. For route or timing details,
+                please contact the accommodation team.
+              </p>
+            </details>
+            <details>
+              <summary>Are the rooms mixed-gender?</summary>
+              <p>
+                Occupancy rules vary by option. Check each card for its label, such as boys-only, ladies-only, or
+                separate-gender rooms.
+              </p>
+            </details>
+            <details>
+              <summary>Can I get a refund if I cancel?</summary>
+              <p>Bookings for the listed accommodation options are non-refundable.</p>
+            </details>
+            <details>
+              <summary>How do I book a stay?</summary>
+              <p>
+                Select an available accommodation option and follow the booking steps shown. You will be asked to
+                review the hostel rules before continuing.
+              </p>
+            </details>
+          </div>
+        </section>
         <section className="other-stays" aria-labelledby="other-stays-title">
           <div className="other-stays-heading">
             <div>
