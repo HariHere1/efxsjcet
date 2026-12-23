@@ -156,8 +156,8 @@ export const accommodationOptions: AccommodationOption[] = [
     occupancyPolicy: 'boys-only',
     busServiceProvided: true,
     refundable: false,
-    spotsRemaining: 2,
-    availabilityCapacity: 2,
+    spotsRemaining: 0,
+    availabilityCapacity: 0,
     ctaLabel: 'Book Room',
   },
   {
@@ -223,8 +223,8 @@ export const accommodationOptions: AccommodationOption[] = [
     occupancyPolicy: 'ladies-only',
     busServiceProvided: true,
     refundable: false,
-    spotsRemaining: 104,
-    availabilityCapacity: 104,
+    spotsRemaining: 93,
+    availabilityCapacity: 93,
     ctaLabel: 'Book Room',
   },
   {
