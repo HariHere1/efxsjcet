@@ -1,7 +1,6 @@
 import mathrubhavanImage from '../assets/images/stayImages/mathrubhavan/mbn1.jpeg';
 import oshanaMountImage from '../assets/images/stayImages/oshana mount/os1.jpeg';
-import pastrolCentralImage from '../assets/images/stayImages/pastrol central/pc1.jpeg';
-import pastrolCentralImageALP2 from '../assets/images/stayImages/pastrol central/ALP2.jpeg';
+import pastrolCentralImage from '../assets/images/stayImages/pastrol central/ALP2.jpeg';
 import mathrubhavanImage2 from '../assets/images/stayImages/mathrubhavan/mbn2.jpeg';
 import oshanaMountImage2 from '../assets/images/stayImages/oshana mount/os2.jpeg';
 import oshanaMountImage3 from '../assets/images/stayImages/oshana mount/os3.jpeg';
@@ -9,7 +8,6 @@ import oshanaMountImage5 from '../assets/images/stayImages/oshana mount/os5.jpeg
 import pastrolCentralImage2 from '../assets/images/stayImages/pastrol central/pc2.jpeg';
 import pastrolCentralImage3 from '../assets/images/stayImages/pastrol central/pc3.jpeg';
 import pastrolCentralImage4 from '../assets/images/stayImages/pastrol central/pc4.jpeg';
-import pastrolCentralImage5 from '../assets/images/stayImages/pastrol central/pc5.jpeg';
 
 export type RoomType = 'private' | 'shared';
 export type GenderPolicy = 'ladies-only' | 'boys-only' | 'separate-gender' | 'mixed';
@@ -93,7 +91,7 @@ export const accommodationOptions: AccommodationOption[] = [
     description: 'A simple private room at Alphonsian Pastoral Institute for male guests, available for a complete 3 days stay.',
     property: 'Alphonsian Pastoral Institute',
     image: pastrolCentralImage,
-    gallery: [pastrolCentralImage, pastrolCentralImageALP2, pastrolCentralImage2, pastrolCentralImage3, pastrolCentralImage4, pastrolCentralImage5],
+    gallery: [pastrolCentralImage, pastrolCentralImage2, pastrolCentralImage3, pastrolCentralImage4],
     imagePosition: 'center 55%',
     priceLabel: '₹1,890',
     priceCovers: 'total for complete 3-day stay',
@@ -116,8 +114,8 @@ export const accommodationOptions: AccommodationOption[] = [
     title: 'Double room',
     description: 'A private room for two at Alphonsian Pastoral Institute, available for a complete 3 days stay.',
     property: 'Alphonsian Pastoral Institute',
-    image: pastrolCentralImage4,
-    gallery: [pastrolCentralImage4, pastrolCentralImage3, pastrolCentralImage2, pastrolCentralImage5, pastrolCentralImage, pastrolCentralImageALP2],
+    image: pastrolCentralImage,
+    gallery: [pastrolCentralImage, pastrolCentralImage4, pastrolCentralImage3, pastrolCentralImage2],
     imagePosition: 'center center',
     priceLabel: '₹2,835',
     priceCovers: 'total for complete 3-day stay',
@@ -234,7 +232,7 @@ export const accommodationOptions: AccommodationOption[] = [
     description: 'A non-AC single room at Alphonsian Pastoral Institute reserved for faculty members.',
     property: 'Alphonsian Pastoral Institute',
     image: pastrolCentralImage,
-    gallery: [pastrolCentralImage, pastrolCentralImageALP2, pastrolCentralImage2, pastrolCentralImage3, pastrolCentralImage4, pastrolCentralImage5],
+    gallery: [pastrolCentralImage, pastrolCentralImage2, pastrolCentralImage3, pastrolCentralImage4],
     imagePosition: 'center 55%',
     priceLabel: 'Faculty',
     priceCovers: 'single room allocation',
