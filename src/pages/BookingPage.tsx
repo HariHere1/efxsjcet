@@ -146,6 +146,7 @@ export function BookingPage() {
   const [isDisclaimerModalOpen, setIsDisclaimerModalOpen] = useState(true);
   const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
   const [hasAcceptedRules, setHasAcceptedRules] = useState(false);
+  const [hasPromptedRules, setHasPromptedRules] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -161,13 +162,14 @@ export function BookingPage() {
     if (isDisabled) return;
     if (selectedAccommodationId === option.id) {
       setSelectedAccommodationId(null);
-      setHasAcceptedRules(false);
       return;
     }
 
     setSelectedAccommodationId(option.id);
-    setHasAcceptedRules(false);
-    setIsRulesModalOpen(true);
+    if (!hasAcceptedRules && !hasPromptedRules) {
+      setHasPromptedRules(true);
+      setIsRulesModalOpen(true);
+    }
   };
 
   const handleChooseGender = (chosenGender: GenderFilter) => {
@@ -184,7 +186,6 @@ export function BookingPage() {
   const handleAudienceChange = (nextAudience: AudienceFilter) => {
     setAudience(nextAudience);
     setSelectedAccommodationId(null);
-    setHasAcceptedRules(false);
     setGender(null);
     setIsGenderModalOpen(nextAudience === 'student');
   };
@@ -208,9 +209,22 @@ export function BookingPage() {
       <section className="booking-hero">
         <a className="back-link" href="/"><ArrowLeft /> Back to accommodation suggestions</a>
         <p className="section-kicker">/ BOOK YOUR STAY</p><h1>Reserve your<br /><em>place.</em></h1>
-        <div className="booking-stay-dates" aria-label={`Stay dates: ${accommodationStayDates.rangeLabel}`}>
-          <strong>{accommodationStayDates.rangeLabel}</strong>
-          <span>{accommodationStayDates.scheduleLabel}</span>
+        <div
+          className={`booking-stay-dates ${audience === 'faculty' ? 'faculty-stay-date-selector' : ''}`}
+          aria-label={audience === 'faculty' ? 'Choose faculty stay dates' : `Stay dates: ${accommodationStayDates.rangeLabel}`}
+        >
+          {audience === 'faculty' ? (
+            <>
+              <span className="faculty-stay-date-kicker">FACULTY STAY OPTIONS</span>
+              <strong>Choose the dates that suit your schedule</strong>
+              <span>Three date windows are available. Select a stay below to continue.</span>
+            </>
+          ) : (
+            <>
+              <strong>{accommodationStayDates.rangeLabel}</strong>
+              <span>{accommodationStayDates.scheduleLabel}</span>
+            </>
+          )}
         </div>
         <button type="button" className="accommodation-disclaimer" onClick={() => setIsDisclaimerModalOpen(true)}>
           View accommodation disclaimer
@@ -267,7 +281,7 @@ export function BookingPage() {
           if (gender === 'male' && option.occupancyPolicy === 'ladies-only') return false;
           if (gender === 'female' && option.occupancyPolicy === 'boys-only') return false;
           return true;
-        })).map(([property, options]) => <section key={property} className={`booking-accommodation-group property-${property.toLowerCase().replace(/\s+/g, '-')}`}><div className="booking-accommodation-group-heading"><div><p className="section-kicker">{audience === 'faculty' ? 'FACULTY ACCOMMODATION' : 'STAY LOCATION'}</p><h3 className="booking-accommodation-property">{property}</h3></div><span>{options.length} {options.length === 1 ? 'stay option' : 'stay options'} · Bus service provided · Non-refundable</span></div><div className="booking-accommodation-grid">{options.map((option) => {
+        })).map(([property, options]) => <section key={property} className={`booking-accommodation-group property-${property.toLowerCase().replace(/\s+/g, '-')} ${audience === 'faculty' ? 'faculty-date-options' : ''}`}><div className="booking-accommodation-group-heading"><div><p className="section-kicker">{audience === 'faculty' ? 'FACULTY ACCOMMODATION' : 'STAY LOCATION'}</p><h3 className="booking-accommodation-property">{property}</h3></div><span>{options.length} {options.length === 1 ? 'stay option' : 'stay options'} · Bus service provided · Non-refundable</span></div><div className="booking-accommodation-grid">{options.map((option) => {
             const disabled = isStayDisabledForGender(option);
             const disabledReason = getDisabledReason(option);
             const selected = selectedAccommodationId === option.id;
@@ -306,9 +320,20 @@ export function BookingPage() {
                 <div className="booking-card-body">
                   <span className="booking-card-title">{option.title}</span>
                   <span className="booking-card-description">{option.description}</span>
-                  <span className="booking-card-dates">
-                    <strong>{accommodationStayDates.rangeLabel}</strong>
-                    <span>{accommodationStayDates.scheduleLabel}</span>
+                  <span className={`booking-card-dates ${option.stayDates ? 'faculty-date-choice' : ''}`}>
+                    {option.stayDates ? (
+                      <>
+                        <span className="faculty-date-duration">{option.stayDates.durationLabel}</span>
+                        <strong>{option.stayDates.rangeLabel}</strong>
+                        <span>{option.stayDates.scheduleLabel}</span>
+                        <span className="faculty-date-action">{selected ? 'Selected stay' : 'Select these dates'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <strong>{accommodationStayDates.rangeLabel}</strong>
+                        <span>{accommodationStayDates.scheduleLabel}</span>
+                      </>
+                    )}
                   </span>
                   <span className="accommodation-price">
                     <strong>{option.priceLabel}</strong>
@@ -347,7 +372,11 @@ export function BookingPage() {
             </details>
             <details>
               <summary>What are the accommodation dates?</summary>
-              <p>{accommodationStayDates.rangeLabel} — {accommodationStayDates.scheduleLabel}.</p>
+              <p>
+                {audience === 'faculty'
+                  ? 'Faculty can choose a stay from 21–22, 22–24, or 21–24 January 2027. Select a date option to see its booking form.'
+                  : `${accommodationStayDates.rangeLabel} — ${accommodationStayDates.scheduleLabel}.`}
+              </p>
             </details>
             <details>
               <summary>Which accommodation is ladies-only?</summary>
